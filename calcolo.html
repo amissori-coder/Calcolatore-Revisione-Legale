@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calcolo Compenso Revisione Legale</title>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+    .container {
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      max-width: 1180px;
+      width: 100%;
+    }
+    h1 {
+      color: #2c3e50;
+      text-align: center;
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      text-align: center;
+      color: #7f8c8d;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      color: #3498db;
+      border-bottom: 2px solid #f0f2f5;
+      padding-bottom: 5px;
+      margin-top: 22px;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #34495e;
+      font-size: 14px;
+    }
+    input[type="text"], input[type="number"], input[type="date"], select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 6px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+    textarea { min-height: 90px; resize: vertical; }
+    input:focus, select:focus, textarea:focus {
+      border-color: #3498db;
+      outline: none;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px 16px; }
+    .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 12px 16px; }
+    .hint {
+      font-size: 12px;
+      color: #95a5a6;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .hint.warning { color: #c0392b; font-weight: 700; }
+    .media-display {
+      background: #f8f9fa;
+      padding: 10px;
+      text-align: center;
+      border-radius: 6px;
+      color: #555;
+      font-weight: bold;
+      margin-bottom: 8px;
+      border: 1px dashed #ccc;
+    }
+    .year-box {
+      background: #f7fafc;
+      border: 1px solid #e6edf5;
+      padding: 14px;
+      border-radius: 12px;
+      margin-top: 10px;
+      text-align: center;
+    }
+    .year-box .year-title { font-weight: 900; color: #2c3e50; margin-bottom: 8px; }
+    .year-box input[type="number"] {
+      max-width: 220px;
+      margin: 0 auto;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 800;
+      padding: 10px;
+    }
+    .year-line { margin-top: 8px; font-size: 13px; color: #34495e; opacity: 0.9; }
+
+    .banner {
+      display: none;
+      background: #fff7e6;
+      border: 1px solid #f5c26b;
+      color: #8a5a00;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+    .banner strong { font-weight: 800; }
+
+    .cap-box {
+      display: none;
+      background: #f4fbff;
+      border: 1px solid #cfe9ff;
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .cap-suggestion {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #607d8b;
+      line-height: 1.4;
+    }
+
+    .case-box {
+      background: #fbfbff;
+      border: 1px solid #e5e7ff;
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+    .case-box h3 { margin: 0 0 10px; font-size: 14px; color: #2c3e50; }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: 1fr 140px;
+      gap: 10px 14px;
+      align-items: center;
+    }
+    .case-item {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 14px;
+      color: #34495e;
+    }
+    .case-item input[type="checkbox"] { transform: scale(1.1); }
+
+    .note-row {
+      display: none;
+      grid-column: 1 / -1;
+      margin-top: 6px;
+      background: #ffffff;
+      border: 1px dashed #d8dbff;
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .note-row label { margin-bottom: 6px; font-weight: 600; font-size: 13px; }
+    .note-row input[type="text"] { margin-bottom: 0; font-size: 14px; padding: 9px; }
+
+    .rate-box {
+      margin-top: 16px;
+      background: #eaf4ff;
+      border: 2px solid #b7dcff;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+    .rate-box .rate-title {
+      font-weight: 900;
+      color: #1f4e79;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+    .rate-box input[type="number"] {
+      max-width: 240px;
+      margin: 0 auto;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 900;
+      padding: 10px;
+      border-radius: 10px;
+      border: 2px solid #7cc0ff;
+    }
+    .rate-box .rate-hint {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #1f4e79;
+      opacity: 0.85;
+    }
+
+    .result-box {
+      background-color: #e8f6f3;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 25px;
+      border: 1px solid #d1f2eb;
+    }
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+    .small-row { font-size: 13px; color: #2c3e50; opacity: 0.9; }
+
+    .disclaimer { font-size: 12px; color: #7f8c8d; margin-top: 12px; line-height: 1.4; }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+      transition: transform 0.05s ease-in-out;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: #3498db; color: #fff; }
+    .btn-secondary { background: #2ecc71; color: #fff; }
+    .btn-dark { background: #2c3e50; color: #fff; }
+    .btn-danger { background: #c0392b; color: #fff; }
+
+    .year-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #fff;
+    }
+    .year-table th, .year-table td {
+      padding: 10px 10px;
+      border-bottom: 1px solid #eaeaea;
+      font-size: 13px;
+    }
+    .year-table th {
+      background: #f7fafc;
+      color: #2c3e50;
+      font-weight: 800;
+      text-align: left;
+      white-space: nowrap;
+    }
+    .year-table td.num, .year-table th.num { text-align: right; }
+    .year-table td.money, .year-table th.money { text-align: right; }
+
+    .year-main td { font-weight: 900; background: #f7fafc; }
+    .year-sub td  { font-size: 12.8px; color: #2c3e50; background: #ffffff; }
+    .year-sub2 td { font-size: 12.2px; color: #34495e; background: #ffffff; }
+
+    .sub-label  { padding-left: 22px !important; opacity: 0.95; font-weight: 700; }
+    .sub2-label { padding-left: 44px !important; opacity: 0.85; }
+
+    .detail-row { display: none; }
+
+    .toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid #cfe2f6;
+      background: #ffffff;
+      cursor: pointer;
+      font-weight: 900;
+      color: #1f4e79;
+      margin-right: 10px;
+      user-select: none;
+    }
+    .toggle-btn:hover { background: #eef6ff; }
+
+    .year-cell { display: flex; align-items: center; gap: 8px; }
+
+    /* PRINT */
+    .print-only { display: none; }
+    .print-header {
+      display: none;
+      margin-top: 10px;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid #e6edf5;
+      background: #f7fafc;
+    }
+    .print-header h2 { margin: 0 0 10px; font-size: 18px; color: #2c3e50; }
+    .print-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: #2c3e50;
+    }
+    .print-grid div strong { display: inline-block; min-width: 140px; color: #1f4e79; }
+
+    .print-summary {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #d1f2eb;
+      background: #e8f6f3;
+    }
+    .print-summary h3 { margin: 0 0 10px; font-size: 15px; color: #16a085; }
+    .print-summary .rows {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 18px;
+      font-size: 13px;
+      color: #2c3e50;
+    }
+    .print-summary .rows div strong { display: inline-block; min-width: 240px; color: #2c3e50; }
+
+    .cnd-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #e6edf5;
+      background: #ffffff;
+    }
+    .cnd-box h3 { margin: 0 0 10px; font-size: 15px; color: #1f4e79; }
+    .cnd-box ul { margin: 0; padding-left: 18px; font-size: 12.6px; color: #2c3e50; line-height: 1.35; }
+
+    .print-year-page {
+      display: none;
+      margin-top: 10px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #e6edf5;
+      background: #ffffff;
+    }
+    .print-year-page h2 { margin: 0 0 8px; font-size: 16px; color: #2c3e50; font-weight: 900; }
+    .print-notes {
+      margin-top: 10px;
+      border: 1px dashed #b7dcff;
+      border-radius: 10px;
+      padding: 10px;
+      background: #fff;
+    }
+    .print-notes h3 { margin: 0 0 6px; font-size: 13px; color: #1f4e79; }
+
+    .page-break {
+      display: none;
+      height: 0;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    @media print {
+      @page { size: A4 landscape; margin: 10mm; }
+      body { background: #fff; padding: 0; }
+      .container { box-shadow: none; max-width: 100%; border-radius: 0; padding: 14px; }
+      .no-print { display: none !important; }
+      .print-only { display: block; }
+      .print-header { display: block; }
+      .print-summary { display: block; }
+      .cnd-box { display: block; }
+      .print-year-page { display: block; }
+      .page-break { display: block; }
+      .toggle-btn { display: none !important; }
+      .detail-row { display: table-row !important; }
+      .year-table th, .year-table td { font-size: 11.5px; padding: 6px 7px; }
+      .year-table { border-radius: 0; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>⚖️ Calcolatore Revisione Legale</h1>
+    <p class="subtitle">
+      Modalità Standard (incarico triennale) con extra ore per casistiche + tetto ore base oltre 50M.
+    </p>
+
+    <!-- PRINT - PAGINA 1 -->
+    <div class="print-only print-header">
+      <h2>Proposta economica - Revisione Legale</h2>
+      <div class="print-grid">
+        <div><strong>Cliente:</strong> <span id="p_rs">—</span></div>
+        <div><strong>Indirizzo:</strong> <span id="p_indirizzo">—</span></div>
+        <div><strong>Codice Fiscale:</strong> <span id="p_cf">—</span></div>
+        <div><strong>Partita IVA:</strong> <span id="p_piva">—</span></div>
+        <div><strong>PEC:</strong> <span id="p_pec">—</span></div>
+        <div><strong>Triennio:</strong> <span id="p_triennio">—</span></div>
+        <div><strong>Media dimensionale:</strong> <span id="p_media">—</span></div>
+        <div><strong>Tariffa oraria:</strong> <span id="p_tariffa">—</span></div>
+        <div><strong>Settore:</strong> <span id="p_settore">—</span></div>
+        <div><strong>Rischio:</strong> <span id="p_rischio">—</span></div>
+        <div><strong>Predisposto da:</strong> <span id="p_pred">—</span></div>
+        <div><strong>Data predisposizione:</strong> <span id="p_data">—</span></div>
+      </div>
+    </div>
+
+    <div class="print-only print-summary">
+      <h3>Riepilogo tecnico</h3>
+      <div class="rows">
+        <div><strong>Ore base (scaglioni):</strong> <span id="p_orebase">—</span></div>
+        <div><strong>Ore corrette (settore × rischio):</strong> <span id="p_orecorr">—</span></div>
+        <div><strong>Extra ricorrenti:</strong> <span id="p_extrarec">—</span></div>
+        <div><strong>Extra solo Anno 1:</strong> <span id="p_extray1">—</span></div>
+        <div><strong>Extra >50M:</strong> <span id="p_extra50">—</span></div>
+        <div><strong>—</strong> <span> </span></div>
+      </div>
+
+      <div class="rows" style="margin-top:12px;">
+        <div><strong>Compenso Anno 1:</strong> <span id="p_fee_y1">—</span></div>
+        <div><strong>Compenso Anno 2:</strong> <span id="p_fee_y2">—</span></div>
+        <div><strong>Compenso Anno 3:</strong> <span id="p_fee_y3">—</span></div>
+        <div><strong>Compenso Triennio:</strong> <span id="p_fee_tri">—</span></div>
+      </div>
+    </div>
+
+    <div class="print-only cnd-box">
+      <h3>Raccomandazioni operative (CNDCEC) sull’utilizzo dell’applicativo</h3>
+      <ul>
+        <li>Le ore calcolate costituiscono una <strong>stima orientativa</strong> basata su parametri dimensionali e correttivi qualitativi.</li>
+        <li>Il compenso deve risultare <strong>adeguato</strong> a garantire qualità, indipendenza e completezza delle procedure di revisione.</li>
+        <li>È opportuno <strong>documentare e motivare</strong> eventuali scostamenti (in aumento o diminuzione) rispetto alla stima, in funzione della complessità dell’incarico.</li>
+        <li>Il budget ore deve considerare <strong>rischio, settore, struttura organizzativa, sistemi informativi, consolidato, attività aggiuntive</strong> e l’eventuale subentro/primo anno.</li>
+        <li>In presenza di condizioni straordinarie è consigliato <strong>integrare il budget</strong> con ore ulteriori.</li>
+        <li>La stima va <strong>aggiornata annualmente</strong> in base all’evoluzione della società e agli esiti della pianificazione e del risk assessment.</li>
+      </ul>
+    </div>
+
+    <div class="page-break print-only"></div>
+
+    <!-- PRINT - ANNO 1 -->
+    <div class="print-only print-year-page">
+      <h2 id="py1_title">Dettaglio annualità - Anno 1</h2>
+      <table class="year-table">
+        <thead>
+          <tr>
+            <th>Attività</th>
+            <th class="num">Ore</th>
+            <th class="money">Compenso</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="print_y1_body"></tbody>
+      </table>
+      <div class="print-notes">
+        <h3>Note (editabili) – Anno 1</h3>
+        <textarea id="note_y1"></textarea>
+      </div>
+    </div>
+
+    <div class="page-break print-only"></div>
+
+    <!-- PRINT - ANNO 2 -->
+    <div class="print-only print-year-page">
+      <h2 id="py2_title">Dettaglio annualità - Anno 2</h2>
+      <table class="year-table">
+        <thead>
+          <tr>
+            <th>Attività</th>
+            <th class="num">Ore</th>
+            <th class="money">Compenso</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="print_y2_body"></tbody>
+      </table>
+      <div class="print-notes">
+        <h3>Note (editabili) – Anno 2</h3>
+        <textarea id="note_y2"></textarea>
+      </div>
+    </div>
+
+    <div class="page-break print-only"></div>
+
+    <!-- PRINT - ANNO 3 -->
+    <div class="print-only print-year-page">
+      <h2 id="py3_title">Dettaglio annualità - Anno 3</h2>
+      <table class="year-table">
+        <thead>
+          <tr>
+            <th>Attività</th>
+            <th class="num">Ore</th>
+            <th class="money">Compenso</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="print_y3_body"></tbody>
+      </table>
+      <div class="print-notes">
+        <h3>Note (editabili) – Anno 3</h3>
+        <textarea id="note_y3"></textarea>
+      </div>
+    </div>
+
+    <!-- VIDEO -->
+    <div class="no-print">
+
+      <div class="year-box">
+        <div class="year-title">📅 Primo anno di revisione (incarico triennale)</div>
+        <input type="number" id="anno1" value="2026" min="2000" step="1" oninput="calcola()">
+        <div class="year-line">
+          Triennio: <strong id="anno2lbl">2027</strong> • <strong id="anno3lbl">2028</strong>
+        </div>
+      </div>
+
+      <div class="section-title">📂 Archivio calcoli salvati (sempre accessibile)</div>
+      <div class="grid-4">
+        <div style="grid-column: 1 / span 2;">
+          <label>Seleziona un calcolo</label>
+          <select id="savedList"></select>
+        </div>
+        <div>
+          <label>&nbsp;</label>
+          <button class="btn btn-primary" type="button" onclick="caricaDaArchivio()">Carica</button>
+        </div>
+        <div>
+          <label>&nbsp;</label>
+          <button class="btn btn-danger" type="button" onclick="eliminaDaArchivio()">Elimina</button>
+        </div>
+      </div>
+
+      <div class="section-title">0. Dati Cliente</div>
+
+      <div class="grid-2">
+        <div>
+          <label>Ragione Sociale *</label>
+          <input type="text" id="rs" placeholder="Es. Alfa S.p.A." oninput="calcola()">
+          <span class="hint">Campo obbligatorio per stampa e salvataggio.</span>
+        </div>
+        <div>
+          <label>Indirizzo</label>
+          <input type="text" id="indirizzo" placeholder="Via..., CAP, Città (Prov.)" oninput="calcola()">
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div>
+          <label>Codice Fiscale</label>
+          <input type="text" id="cf" placeholder="CF..." oninput="calcola()">
+        </div>
+        <div>
+          <label>Partita IVA</label>
+          <input type="text" id="piva" placeholder="P.IVA..." oninput="calcola()">
+        </div>
+        <div>
+          <label>PEC</label>
+          <input type="text" id="pec" placeholder="pec@..." oninput="calcola()">
+        </div>
+      </div>
+
+      <div class="section-title">0.1 Predisposizione</div>
+      <div class="grid-2">
+        <div>
+          <label>Predisposto da</label>
+          <input type="text" id="predisposto" placeholder="Es. Andrea Missori" oninput="calcola()">
+        </div>
+        <div>
+          <label>Data predisposizione</label>
+          <input type="date" id="dataPred" oninput="calcola()">
+        </div>
+      </div>
+
+      <div class="section-title">1. Dati di Bilancio</div>
+
+      <div class="grid-2">
+        <div>
+          <label>Totale Attivo Patrimoniale (€)</label>
+          <input type="text" id="attivo" placeholder="Es. 1.000.000" oninput="calcola()">
+          <span class="hint" id="hint-attivo">Inserisci cifra (puoi usare punti o virgole)</span>
+        </div>
+        <div>
+          <label>Ricavi delle Vendite (€)</label>
+          <input type="text" id="ricavi" placeholder="Es. 2.000.000" oninput="calcola()">
+          <span class="hint" id="hint-ricavi">Inserisci cifra (puoi usare punti o virgole)</span>
+        </div>
+      </div>
+
+      <div class="media-display" id="media-display">Media Dimensionale: € 0,00</div>
+      <span class="hint" id="hint-warning"></span>
+
+      <div class="banner" id="banner-cap">
+        <strong>⚠️ Media &gt; 50M:</strong> ore base applicate con <strong>tetto = 400</strong>.
+        Qui puoi aggiungere solo ore extra (senza note) per adeguare il budget.
+      </div>
+
+      <div class="cap-box" id="cap-box">
+        <div class="grid-2">
+          <div>
+            <label>Extra Ore (solo se media &gt; 50M)</label>
+            <input type="number" id="extraOre50" value="0" min="0" step="1" oninput="calcola()">
+          </div>
+          <div>
+            <label>&nbsp;</label>
+            <div class="cap-suggestion" id="cap-suggestion">Consiglio: —</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">2. Parametri Qualitativi</div>
+
+      <div class="grid-2">
+        <div>
+          <label>Settore di Attività</label>
+          <select id="settore" onchange="calcola()">
+            <option value="1.0">Produzione / Altro (Standard)</option>
+            <option value="0.5">Immobiliare (-50%)</option>
+            <option value="0.85">Commerciale / Servizi (-15%)</option>
+            <option value="1.1">Lavori su Commessa (+10%)</option>
+          </select>
+        </div>
+        <div>
+          <label>Rischio Incarico</label>
+          <select id="rischio" onchange="calcola()">
+            <option value="1.0">Basso (Standard)</option>
+            <option value="1.2" selected>Moderato (+20%)</option>
+            <option value="1.4">Alto (+40%)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="section-title">3. Extra Ore per Casistiche</div>
+      <div class="case-box">
+        <h3>Campi ore extra a zero. Note SOLO per “Altro”.</h3>
+
+        <div class="case-grid">
+          <div class="case-item">
+            <input type="checkbox" id="c_consolidato" onchange="calcola();">
+            <label for="c_consolidato" style="margin:0;">Consolidato (ricorrente)</label>
+          </div>
+          <input type="number" id="h_consolidato" value="0" min="0" step="1" oninput="calcola()">
+
+          <div class="case-item">
+            <input type="checkbox" id="c_ifrs" onchange="calcola();">
+            <label for="c_ifrs" style="margin:0;">IFRS / principi particolari (ricorrente)</label>
+          </div>
+          <input type="number" id="h_ifrs" value="0" min="0" step="1" oninput="calcola()">
+
+          <div class="case-item">
+            <input type="checkbox" id="c_it" onchange="calcola();">
+            <label for="c_it" style="margin:0;">Sistemi IT / Data Analytics (ricorrente)</label>
+          </div>
+          <input type="number" id="h_it" value="0" min="0" step="1" oninput="calcola()">
+
+          <div class="case-item">
+            <input type="checkbox" id="c_altro" onchange="toggleAltroNote(); calcola();">
+            <label for="c_altro" style="margin:0;">Altro (ricorrente) — con note</label>
+          </div>
+          <input type="number" id="h_altro" value="0" min="0" step="1" oninput="calcola()">
+
+          <div class="note-row" id="n_altro">
+            <label>Note (Altro)</label>
+            <input type="text" id="t_altro" placeholder="" oninput="calcola()">
+          </div>
+
+          <div class="case-item">
+            <input type="checkbox" id="c_volontaria" onchange="calcola();">
+            <label for="c_volontaria" style="margin:0;">Revisione volontaria anno precedente (solo Anno 1)</label>
+          </div>
+          <input type="number" id="h_volontaria" value="0" min="0" step="1" oninput="calcola()">
+
+          <div class="case-item">
+            <input type="checkbox" id="c_primoanno" onchange="calcola();">
+            <label for="c_primoanno" style="margin:0;">Primo anno incarico / subentro (solo Anno 1)</label>
+          </div>
+          <input type="number" id="h_primoanno" value="0" min="0" step="1" oninput="calcola()">
+        </div>
+      </div>
+
+      <div class="rate-box">
+        <div class="rate-title">💶 Tariffa Oraria Media (€)</div>
+        <input type="number" id="tariffa" value="85" min="0" step="1" oninput="calcola()">
+        <div class="rate-hint">Suggerimento: tariffa media ponderata (partner/manager/senior/junior).</div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-secondary" type="button" onclick="stampa()">🖨️ Stampa / Salva PDF</button>
+        <button class="btn btn-dark" type="button" onclick="salvaCalcolo()">💾 Salva calcolo</button>
+        <button class="btn btn-primary" type="button" onclick="resetCampi()">↩️ Reset</button>
+      </div>
+    </div>
+
+    <!-- RISULTATI -->
+    <div class="result-box">
+      <div class="result-row">
+        <span>Ore Base (scaglioni Standard):</span>
+        <span id="res-ore-base">0 h</span>
+      </div>
+      <div class="result-row">
+        <span>Ore Base corrette (Settore × Rischio):</span>
+        <span id="res-ore-corr">0 h</span>
+      </div>
+      <div class="result-row small-row">
+        <span>Extra ore ricorrenti (tutti gli anni):</span>
+        <span id="res-extra-rec">0 h</span>
+      </div>
+      <div class="result-row small-row">
+        <span>Extra ore solo Anno 1:</span>
+        <span id="res-extra-y1">0 h</span>
+      </div>
+      <div class="result-row small-row">
+        <span>Extra ore (oltre 50M):</span>
+        <span id="res-extra-50">0 h</span>
+      </div>
+
+      <table class="year-table">
+        <thead>
+          <tr>
+            <th>Anno</th>
+            <th class="num">Ore</th>
+            <th class="money">Compenso Annuo</th>
+            <th class="money">Compenso Mensile</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <!-- ANNO 1 -->
+          <tr class="year-main">
+            <td>
+              <div class="year-cell">
+                <span class="toggle-btn" id="tbtn-y1" onclick="toggleYear('y1')">+</span>
+                <span id="y1-lbl">Anno 1</span>
+              </div>
+            </td>
+            <td class="num" id="y1-tot">0</td>
+            <td class="money" id="y1-fee">€ 0,00</td>
+            <td class="money" id="y1-month">€ 0,00</td>
+          </tr>
+
+          <tr class="year-sub detail-row y1-detail" data-kind="legal">
+            <td class="sub-label">↳ Revisione Legale</td>
+            <td class="num" id="y1-legal">0</td>
+            <td class="money" id="y1-legal-fee">€ 0,00</td>
+            <td></td>
+          </tr>
+          <tr class="year-sub detail-row y1-detail" data-kind="otherTotal">
+            <td class="sub-label">↳ Altre attività (totale)</td>
+            <td class="num" id="y1-other"></td>
+            <td class="money" id="y1-other-fee"></td>
+            <td></td>
+          </tr>
+          <tr class="year-sub2 detail-row y1-detail" data-kind="consolidato">
+            <td class="sub2-label">↳ Consolidato</td>
+            <td class="num" id="y1-consolidato">0</td>
+            <td class="money" id="y1-consolidato-fee">€ 0,00</td>
+            <td></td>
+          </tr>
+          <tr class="year-sub2 detail-row y1-detail" data-kind="ifrs">
+            <td class="sub2-label">↳ IFRS / principi particolari</td>
+            <td class="num" id="y1-ifrs">0</td>
+            <td class="money" id="y1-ifrs-fee">€ 0,00</td>
+            <td></td>
+          </tr>
+          <tr class="year-sub2 detail-row y1-detail" data-kind="it">
+            <td class="sub2-label">↳ IT / Data Analytics</td>
+            <td class="num" id="y1-it">0</td>
+            <td class="money" id="y1-it-fee">€ 0,00</td>
+            <td></td>
+          </tr>
+          <tr class="year-sub2 detail-row y1-detail" data-kind="altro">
+            <td class="sub2-label">↳ Altro</td>
+            <td class="num" id="y1-altro">0</td>
+            <td class="money" id="y1-altro-fee">€ 0,00</td>
+            <td></td>
+          </tr>
+          <tr class="year-sub2 detail-row y1-detail" data-kind="volontaria">
+            <td class="sub2-label">↳ Revisione volontaria anno precedente</td>
+            <td class="num" id="y1-volontaria">0</td>
+            <td class="money" id="y1-volontaria-fee">€ 0,00</td>
+            <td></td>
+          </tr>
+          <tr class="year-sub2 detail-row y1-detail" data-kind="primoanno">
+            <td class="sub2-label">↳ Primo anno incarico / subentro</td>
+            <td class="num" id="y1-primoanno">0</td>
+            <td class="money" id="y1-primoanno-fee">€ 0,00</td>
+            <td></td>
+          </tr>
+
+          <!-- ANNO 2 -->
+          <tr class="year-main">
+            <td>
+              <div class="year-cell">
+                <span class="toggle-btn" id="tbtn-y2" onclick="toggleYear('y2')">+</span>
+                <span id="y2-lbl">Anno 2</span>
+              </div>
+            </td>
+            <td class="num" id="y2-tot">0</td>
+            <td class="money" id="y2-fee">€ 0,00</td>
+            <td class="money" id="y2-month">€ 0,00</td>
+          </tr>
+
+          <tr class="year-sub detail-row y2-detail" data-kind="legal">
+            <td class="sub-label">↳ Revisione Legale</td>
+            <td class="num" id="y2-legal">0</td>
+            <td class="money" id="y2-legal-fee">€ 0,00</td>
+            <td></td>
+          </tr>
+          <tr class="year-sub detail-row y2-detail" data-kind="otherTotal">
+            <td class="sub-label">↳ Altre attività (totale)</td>
+            <td class="num" id="y2-other"></td>
+            <td class="money" id="y2-other-fee"></td>
+            <td></td>
+          </tr>
+          <tr class="year-sub2 detail-row y2-detail" data-kind="consolidato">
+            <td class="sub2-label">↳ Consolidato</td>
+            <td class="num" id="y2-consolidato">0</td>
+            <td class="money" id="y2-consolidato-fee">€ 0,00</td>
+            <td></td>
+          </tr>
+          <tr class="year-sub2 detail-row y2-detail" data-kind="ifrs">
+            <td class="sub2-label">↳ IFRS / principi particolari</td>
+            <td class="num" id="y2-ifrs">0</td>
+            <td class="money" id="y2-ifrs-fee">€ 0,00</td>
+            <td></td>
+          </tr>
+          <tr class="year-sub2 detail-row y2-detail" data-kind="it">
+            <td class="sub2-label">↳ IT / Data Analytics</td>
+            <td class="num" id="y2-it">0</td>
+            <td class="money" id="y2-it-fee">€ 0,00</td>
+            <td></td>
+          </tr>
+          <tr class="year-sub2 detail-row y2-detail" data-kind="altro">
+            <td class="sub2-label">↳ Altro</td>
+            <td class="num" id="y2-altro">0</td>
+            <td class="money" id="y2-altro-fee">€ 0,00</td>
+            <td></td>
+          </tr>
+
+          <!-- ANNO 3 -->
+          <tr class="year-main">
+            <td>
+              <div class="year-cell">
+                <span class="toggle-btn" id="tbtn-y3" onclick="toggleYear('y3')">+</span>
+                <span id="y3-lbl">Anno 3</span>
+              </div>
+            </td>
+            <td class="num" id="y3-tot">0</td>
+            <td class="money" id="y3-fee">€ 0,00</td>
+            <td class="money" id="y3-month">€ 0,00</td>
+          </tr>
+
+          <tr class="year-sub detail-row y3-detail" data-kind="legal">
+            <td class="sub-label">↳ Revisione Legale</td>
+            <td class="num" id="y3-legal">0</td>
+            <td class="money" id="y3-legal-fee">€ 0,00</td>
+            <td></td>
+          </tr>
+          <tr class="year-sub detail-row y3-detail" data-kind="otherTotal">
+            <td class="sub-label">↳ Altre attività (totale)</td>
+            <td class="num" id="y3-other"></td>
+            <td class="money" id="y3-other-fee"></td>
+            <td></td>
+          </tr>
+          <tr class="year-sub2 detail-row y3-detail" data-kind="consolidato">
+            <td class="sub2-label">↳ Consolidato</td>
+            <td class="num" id="y3-consolidato">0</td>
+            <td class="money" id="y3-consolidato-fee">€ 0,00</td>
+            <td></td>
+          </tr>
+          <tr class="year-sub2 detail-row y3-detail" data-kind="ifrs">
+            <td class="sub2-label">↳ IFRS / principi particolari</td>
+            <td class="num" id="y3-ifrs">0</td>
+            <td class="money" id="y3-ifrs-fee">€ 0,00</td>
+            <td></td>
+          </tr>
+          <tr class="year-sub2 detail-row y3-detail" data-kind="it">
+            <td class="sub2-label">↳ IT / Data Analytics</td>
+            <td class="num" id="y3-it">0</td>
+            <td class="money" id="y3-it-fee">€ 0,00</td>
+            <td></td>
+          </tr>
+          <tr class="year-sub2 detail-row y3-detail" data-kind="altro">
+            <td class="sub2-label">↳ Altro</td>
+            <td class="num" id="y3-altro">0</td>
+            <td class="money" id="y3-altro-fee">€ 0,00</td>
+            <td></td>
+          </tr>
+
+        </tbody>
+      </table>
+
+      <div class="disclaimer">
+        *Il dettaglio mostra solo le attività effettivamente selezionate (ore &gt; 0). In stampa il dettaglio è sempre visibile.*
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const eur = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' });
+    const yearOpen = { y1: false, y2: false, y3: false };
+    let loadedArchiveId = null;
+
+    function todayISO() {
+      const d = new Date();
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function parseEuro(val) {
+      if (!val) return 0;
+      return parseFloat(val.toString().replace(/\s/g, '').replace(/\./g, '').replace(',', '.')) || 0;
+    }
+
+    function safeText(v) { return (v || "").toString().trim(); }
+
+    function cleanFileName(s) {
+      return safeText(s)
+        .replace(/[\\/:*?"<>|]/g, '')
+        .replace(/\s+/g, '_')
+        .replace(/_{2,}/g, '_')
+        .slice(0, 80) || "Calcolo";
+    }
+
+    function requireCliente() {
+      const rs = safeText(document.getElementById('rs').value);
+      if (!rs) {
+        alert("⚠️ Inserisci la Ragione Sociale del cliente prima di stampare o salvare.");
+        document.getElementById('rs').focus();
+        return false;
+      }
+      return true;
+    }
+
+    function toggleAltroNote() {
+      const chk = document.getElementById('c_altro');
+      const noteRow = document.getElementById('n_altro');
+      noteRow.style.display = chk.checked ? "block" : "none";
+      if (!chk.checked) document.getElementById('t_altro').value = "";
+    }
+
+    function getCaseHours(chkId, hrsId) {
+      const checked = document.getElementById(chkId).checked;
+      const hours = parseFloat(document.getElementById(hrsId).value) || 0;
+      return checked ? Math.max(0, hours) : 0;
+    }
+
+    function toggleYear(year) {
+      yearOpen[year] = !yearOpen[year];
+      document.getElementById(`tbtn-${year}`).innerText = yearOpen[year] ? "–" : "+";
+      refreshDetailsVisibility(false);
+    }
+
+    function setDetailRowVisible(row, visible) {
+      row.style.display = visible ? "table-row" : "none";
+    }
+
+    function refreshDetailsVisibility(forceOpen) {
+      ['y1','y2','y3'].forEach(y => {
+        const rows = document.querySelectorAll(`.${y}-detail`);
+        rows.forEach(r => {
+          const kind = r.getAttribute('data-kind');
+          const shouldOpen = forceOpen ? true : yearOpen[y];
+
+          if (!shouldOpen) { setDetailRowVisible(r, false); return; }
+
+          if (kind === 'legal' || kind === 'otherTotal') {
+            setDetailRowVisible(r, true);
+            return;
+          }
+
+          if ((kind === "volontaria" || kind === "primoanno") && y !== "y1") {
+            setDetailRowVisible(r, false);
+            return;
+          }
+
+          const el = document.getElementById(`${y}-${kind}`);
+          const val = el ? (parseFloat((el.innerText || "0").replace(",", ".")) || 0) : 0;
+          setDetailRowVisible(r, val > 0);
+        });
+      });
+    }
+
+    function setDetail(y, kind, hours, tariffa, decimals) {
+      const oreEl = document.getElementById(`${y}-${kind}`);
+      const feeEl = document.getElementById(`${y}-${kind}-fee`);
+      const d = (decimals !== undefined) ? decimals : 0;
+
+      const h = (hours || 0);
+      const fee = h * (tariffa || 0);
+
+      if (kind === "otherTotal" && h <= 0) {
+        if (oreEl) oreEl.innerText = "";
+        if (feeEl) feeEl.innerText = "";
+        return;
+      }
+
+      if (oreEl) oreEl.innerText = h.toFixed(d);
+      if (feeEl) feeEl.innerText = eur.format(fee);
+    }
+
+    function storageKey() { return "revcalc_archive_v1"; }
+
+    function loadArchive() {
+      try { return JSON.parse(localStorage.getItem(storageKey()) || "[]"); }
+      catch { return []; }
+    }
+
+    function saveArchive(list) {
+      localStorage.setItem(storageKey(), JSON.stringify(list || []));
+    }
+
+    function refreshSavedList() {
+      const list = loadArchive();
+      const sel = document.getElementById('savedList');
+      sel.innerHTML = "";
+      if (!list.length) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "— Nessun calcolo salvato —";
+        sel.appendChild(opt);
+        return;
+      }
+
+      list
+        .sort((a,b) => (b.savedAt || "").localeCompare(a.savedAt || ""))
+        .forEach(item => {
+          const opt = document.createElement("option");
+          opt.value = item.id;
+          opt.textContent = item.label;
+          sel.appendChild(opt);
+        });
+    }
+
+    function collectSnapshot() {
+      return {
+        version: "revcalc_v5",
+        savedAt: todayISO(),
+        fields: {
+          anno1: document.getElementById('anno1').value,
+          rs: document.getElementById('rs').value,
+          indirizzo: document.getElementById('indirizzo').value,
+          cf: document.getElementById('cf').value,
+          piva: document.getElementById('piva').value,
+          pec: document.getElementById('pec').value,
+          predisposto: document.getElementById('predisposto').value,
+          dataPred: document.getElementById('dataPred').value,
+
+          attivo: document.getElementById('attivo').value,
+          ricavi: document.getElementById('ricavi').value,
+
+          settore: document.getElementById('settore').value,
+          rischio: document.getElementById('rischio').value,
+
+          extraOre50: document.getElementById('extraOre50').value,
+          tariffa: document.getElementById('tariffa').value,
+
+          flags: {
+            consolidato: document.getElementById('c_consolidato').checked,
+            ifrs: document.getElementById('c_ifrs').checked,
+            it: document.getElementById('c_it').checked,
+            altro: document.getElementById('c_altro').checked,
+            volontaria: document.getElementById('c_volontaria').checked,
+            primoanno: document.getElementById('c_primoanno').checked
+          },
+          hours: {
+            consolidato: document.getElementById('h_consolidato').value,
+            ifrs: document.getElementById('h_ifrs').value,
+            it: document.getElementById('h_it').value,
+            altro: document.getElementById('h_altro').value,
+            volontaria: document.getElementById('h_volontaria').value,
+            primoanno: document.getElementById('h_primoanno').value
+          },
+          noteAltro: document.getElementById('t_altro').value,
+          notes: {
+            y1: document.getElementById('note_y1').value,
+            y2: document.getElementById('note_y2').value,
+            y3: document.getElementById('note_y3').value
+          }
+        }
+      };
+    }
+
+    function applySnapshot(s) {
+      if (!s || !s.fields) return;
+      const f = s.fields;
+
+      document.getElementById('anno1').value = f.anno1 || new Date().getFullYear();
+      document.getElementById('rs').value = f.rs || "";
+      document.getElementById('indirizzo').value = f.indirizzo || "";
+      document.getElementById('cf').value = f.cf || "";
+      document.getElementById('piva').value = f.piva || "";
+      document.getElementById('pec').value = f.pec || "";
+      document.getElementById('predisposto').value = f.predisposto || "";
+      document.getElementById('dataPred').value = f.dataPred || todayISO();
+
+      document.getElementById('attivo').value = f.attivo || "";
+      document.getElementById('ricavi').value = f.ricavi || "";
+
+      document.getElementById('settore').value = f.settore || "1.0";
+      document.getElementById('rischio').value = f.rischio || "1.2";
+
+      document.getElementById('extraOre50').value = f.extraOre50 || "0";
+      document.getElementById('tariffa').value = f.tariffa || "85";
+
+      document.getElementById('c_consolidato').checked = !!(f.flags && f.flags.consolidato);
+      document.getElementById('c_ifrs').checked = !!(f.flags && f.flags.ifrs);
+      document.getElementById('c_it').checked = !!(f.flags && f.flags.it);
+      document.getElementById('c_altro').checked = !!(f.flags && f.flags.altro);
+      document.getElementById('c_volontaria').checked = !!(f.flags && f.flags.volontaria);
+      document.getElementById('c_primoanno').checked = !!(f.flags && f.flags.primoanno);
+
+      document.getElementById('h_consolidato').value = (f.hours && f.hours.consolidato) || "0";
+      document.getElementById('h_ifrs').value = (f.hours && f.hours.ifrs) || "0";
+      document.getElementById('h_it').value = (f.hours && f.hours.it) || "0";
+      document.getElementById('h_altro').value = (f.hours && f.hours.altro) || "0";
+      document.getElementById('h_volontaria').value = (f.hours && f.hours.volontaria) || "0";
+      document.getElementById('h_primoanno').value = (f.hours && f.hours.primoanno) || "0";
+
+      document.getElementById('t_altro').value = f.noteAltro || "";
+      toggleAltroNote();
+
+      document.getElementById('note_y1').value = (f.notes && f.notes.y1) || "";
+      document.getElementById('note_y2').value = (f.notes && f.notes.y2) || "";
+      document.getElementById('note_y3').value = (f.notes && f.notes.y3) || "";
+
+      calcola();
+    }
+
+    function salvaCalcolo() {
+      if (!requireCliente()) return;
+
+      const snap = collectSnapshot();
+      const f = snap.fields;
+
+      const anno1 = parseInt(f.anno1, 10) || new Date().getFullYear();
+      const anno3 = anno1 + 2;
+      const rs = safeText(f.rs) || "Cliente";
+      const dataPred = safeText(f.dataPred) || todayISO();
+
+      const archive = loadArchive();
+
+      if (loadedArchiveId) {
+        const overwrite = confirm("Vuoi sovrascrivere il calcolo salvato corrente?\nOK = sostituisci\nAnnulla = salva come nuovo");
+        if (overwrite) {
+          const idx = archive.findIndex(x => x.id === loadedArchiveId);
+          if (idx >= 0) {
+            archive[idx].snapshot = snap;
+            archive[idx].savedAt = todayISO();
+            archive[idx].label = `${rs} | ${anno1}-${anno3} | ${dataPred}`;
+            saveArchive(archive);
+            refreshSavedList();
+            alert("✅ Calcolo sovrascritto con successo.");
+            return;
+          }
+        }
+      }
+
+      const id = `${cleanFileName(rs)}_${anno1}-${anno3}_${dataPred}_${Date.now()}`;
+      const label = `${rs} | ${anno1}-${anno3} | ${dataPred}`;
+      const entry = { id, label, savedAt: todayISO(), snapshot: snap };
+
+      archive.push(entry);
+      saveArchive(archive);
+      refreshSavedList();
+      loadedArchiveId = id;
+
+      const fileName = `${cleanFileName(rs)}_${anno1}-${anno3}_${dataPred}.json`;
+      const blob = new Blob([JSON.stringify(entry, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+
+      alert("✅ Calcolo salvato.");
+    }
+
+    function caricaDaArchivio() {
+      const sel = document.getElementById('savedList');
+      const id = sel.value;
+      if (!id) return;
+      const archive = loadArchive();
+      const found = archive.find(x => x.id === id);
+      if (!found) return;
+
+      loadedArchiveId = found.id;
+      applySnapshot(found.snapshot);
+      alert("✅ Calcolo caricato. Puoi modificarlo e salvarlo sovrascrivendo il precedente.");
+    }
+
+    function eliminaDaArchivio() {
+      const sel = document.getElementById('savedList');
+      const id = sel.value;
+      if (!id) return;
+      let archive = loadArchive();
+      archive = archive.filter(x => x.id !== id);
+      saveArchive(archive);
+      refreshSavedList();
+      if (loadedArchiveId === id) loadedArchiveId = null;
+    }
+
+    function updatePrintFields(data) {
+      const rs = safeText(document.getElementById('rs').value) || "—";
+      const indirizzo = safeText(document.getElementById('indirizzo').value) || "—";
+      const cf = safeText(document.getElementById('cf').value) || "—";
+      const piva = safeText(document.getElementById('piva').value) || "—";
+      const pec = safeText(document.getElementById('pec').value) || "—";
+
+      const predisposto = safeText(document.getElementById('predisposto').value) || "—";
+      const dataPred = safeText(document.getElementById('dataPred').value) || "—";
+
+      document.getElementById('p_rs').innerText = rs;
+      document.getElementById('p_indirizzo').innerText = indirizzo;
+      document.getElementById('p_cf').innerText = cf;
+      document.getElementById('p_piva').innerText = piva;
+      document.getElementById('p_pec').innerText = pec;
+
+      document.getElementById('p_pred').innerText = predisposto;
+      document.getElementById('p_data').innerText = dataPred;
+
+      document.getElementById('p_triennio').innerText = `${data.anno1} - ${data.anno3}`;
+      document.getElementById('p_media').innerText = eur.format(data.media || 0);
+      document.getElementById('p_tariffa').innerText = eur.format(data.tariffa || 0);
+
+      document.getElementById('p_settore').innerText = data.settoreText || "—";
+      document.getElementById('p_rischio').innerText = data.rischioText || "—";
+
+      document.getElementById('p_orebase').innerText = data.oreBase || "—";
+      document.getElementById('p_orecorr').innerText = data.oreCorr || "—";
+      document.getElementById('p_extrarec').innerText = data.extraRec || "—";
+      document.getElementById('p_extray1').innerText = data.extraY1 || "—";
+      document.getElementById('p_extra50').innerText = data.extra50 || "—";
+    }
+
+    function buildPrintYearRows(yearKey) {
+      const map = [
+        { kind: 'legal', label: 'Revisione Legale', level: 1 },
+        { kind: 'otherTotal', label: 'Altre attività (totale)', level: 1 },
+        { kind: 'consolidato', label: 'Consolidato', level: 2 },
+        { kind: 'ifrs', label: 'IFRS / principi particolari', level: 2 },
+        { kind: 'it', label: 'IT / Data Analytics', level: 2 },
+        { kind: 'altro', label: 'Altro', level: 2 },
+        { kind: 'volontaria', label: 'Revisione volontaria anno precedente', level: 2 },
+        { kind: 'primoanno', label: 'Primo anno incarico / subentro', level: 2 },
+      ];
+
+      const rows = [];
+      map.forEach(x => {
+        const oreEl = document.getElementById(`${yearKey}-${x.kind}`);
+        const feeEl = document.getElementById(`${yearKey}-${x.kind}-fee`);
+        const ore = oreEl ? (oreEl.innerText || "").trim() : "";
+        const fee = feeEl ? (feeEl.innerText || "").trim() : "";
+
+        if (x.kind === 'legal' || x.kind === 'otherTotal') {
+          rows.push({ ...x, ore, fee });
+        } else {
+          const oreNum = parseFloat(ore.replace(",", ".")) || 0;
+          if (oreNum > 0) rows.push({ ...x, ore, fee });
+        }
+      });
+      return rows;
+    }
+
+    function renderPrintTable(bodyId, rows) {
+      const tbody = document.getElementById(bodyId);
+      tbody.innerHTML = "";
+      rows.forEach(r => {
+        const tr = document.createElement("tr");
+        const labelCls = r.level === 1 ? "sub-label" : "sub2-label";
+        tr.innerHTML = `
+          <td class="${labelCls}">↳ ${r.label}</td>
+          <td class="num">${r.ore}</td>
+          <td class="money">${r.fee}</td>
+          <td></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function stampa() {
+      if (!requireCliente()) return;
+
+      refreshDetailsVisibility(true);
+      renderPrintTable("print_y1_body", buildPrintYearRows("y1"));
+      renderPrintTable("print_y2_body", buildPrintYearRows("y2"));
+      renderPrintTable("print_y3_body", buildPrintYearRows("y3"));
+
+      const rs = safeText(document.getElementById("rs").value) || "Cliente";
+      const anno1 = parseInt(document.getElementById("anno1").value, 10) || new Date().getFullYear();
+      const anno3 = anno1 + 2;
+      const dataPred = safeText(document.getElementById("dataPred").value) || todayISO();
+
+      const suggested = `${cleanFileName(rs)}_${anno1}-${anno3}_${dataPred}`;
+
+      const oldTitle = document.title;
+      document.title = suggested;
+
+      window.print();
+
+      document.title = oldTitle;
+      refreshDetailsVisibility(false);
+    }
+
+    function calcola() {
+      const anno1 = parseInt(document.getElementById('anno1').value, 10) || new Date().getFullYear();
+      const anno2 = anno1 + 1;
+      const anno3 = anno1 + 2;
+
+      document.getElementById('anno2lbl').innerText = anno2;
+      document.getElementById('anno3lbl').innerText = anno3;
+
+      const tariffa = parseFloat(document.getElementById('tariffa').value) || 0;
+
+      const attivo = parseEuro(document.getElementById('attivo').value);
+      const ricavi = parseEuro(document.getElementById('ricavi').value);
+
+      document.getElementById('hint-attivo').innerText = attivo ? eur.format(attivo) : "Inserisci cifra (puoi usare punti o virgole)";
+      document.getElementById('hint-ricavi').innerText = ricavi ? eur.format(ricavi) : "Inserisci cifra (puoi usare punti o virgole)";
+
+      const warningEl = document.getElementById('hint-warning');
+      if (!attivo || !ricavi) {
+        warningEl.classList.add("warning");
+        warningEl.innerText = "⚠️ Inserisci sia Attivo che Ricavi per una stima più affidabile.";
+      } else {
+        warningEl.classList.remove("warning");
+        warningEl.innerText = "";
+      }
+
+      const media = (attivo + ricavi) / 2;
+      document.getElementById('media-display').innerText = "Media Dimensionale: " + eur.format(media);
+
+      const settoreSel = document.getElementById('settore');
+      const rischioSel = document.getElementById('rischio');
+      const moltSettore = parseFloat(settoreSel.value);
+      const moltRischio = parseFloat(rischioSel.value);
+
+      let oreBase = 0;
+      if (media <= 0) oreBase = 0;
+      else if (media <= 2000000) oreBase = 80;
+      else if (media <= 5000000) oreBase = 130;
+      else if (media <= 7000000) oreBase = 160;
+      else if (media <= 10000000) oreBase = 180;
+      else if (media <= 15000000) oreBase = 220;
+      else if (media <= 20000000) oreBase = 250;
+      else if (media <= 30000000) oreBase = 310;
+      else if (media <= 40000000) oreBase = 360;
+      else if (media <= 50000000) oreBase = 400;
+      else oreBase = 400;
+
+      const oreCorrette = oreBase * moltSettore * moltRischio;
+
+      const isOver50M = media > 50000000;
+      document.getElementById('banner-cap').style.display = isOver50M ? "block" : "none";
+      document.getElementById('cap-box').style.display = isOver50M ? "block" : "none";
+
+      if (!isOver50M) {
+        document.getElementById('extraOre50').value = 0;
+        document.getElementById('cap-suggestion').innerText = "Consiglio: —";
+      }
+
+      let extraOre50 = parseFloat(document.getElementById('extraOre50').value) || 0;
+      extraOre50 = Math.max(0, extraOre50);
+
+      if (isOver50M) {
+        const sMin = Math.max(0, Math.round(oreCorrette * 0.10));
+        const sMax = Math.max(0, Math.round(oreCorrette * 0.20));
+        document.getElementById('cap-suggestion').innerText =
+          `Consiglio (orientativo): +${sMin} / +${sMax} ore (≈ 10%–20% delle ore corrette).`;
+      }
+
+      const hConsolidato = getCaseHours('c_consolidato','h_consolidato');
+      const hIFRS        = getCaseHours('c_ifrs','h_ifrs');
+      const hIT          = getCaseHours('c_it','h_it');
+      const hAltro       = getCaseHours('c_altro','h_altro');
+      const hVolontaria  = getCaseHours('c_volontaria','h_volontaria');
+      const hPrimoAnno   = getCaseHours('c_primoanno','h_primoanno');
+
+      const extraRicorrenti = hConsolidato + hIFRS + hIT + hAltro;
+      const extraSoloAnno1  = hVolontaria + hPrimoAnno;
+
+      const y1Hours = Math.ceil(oreCorrette + extraOre50 + extraRicorrenti + extraSoloAnno1);
+      const y2Hours = Math.ceil(oreCorrette + extraOre50 + extraRicorrenti);
+      const y3Hours = Math.ceil(oreCorrette + extraOre50 + extraRicorrenti);
+
+      const y1Fee = y1Hours * tariffa;
+      const y2Fee = y2Hours * tariffa;
+      const y3Fee = y3Hours * tariffa;
+
+      document.getElementById('res-ore-base').innerText = `${oreBase.toFixed(0)} h`;
+      document.getElementById('res-ore-corr').innerText = `${oreCorrette.toFixed(1)} h`;
+      document.getElementById('res-extra-rec').innerText = `${extraRicorrenti.toFixed(0)} h`;
+      document.getElementById('res-extra-y1').innerText = `${extraSoloAnno1.toFixed(0)} h`;
+      document.getElementById('res-extra-50').innerText = `${extraOre50.toFixed(0)} h`;
+
+      document.getElementById('y1-lbl').innerText = `Anno 1 (${anno1})`;
+      document.getElementById('y2-lbl').innerText = `Anno 2 (${anno2})`;
+      document.getElementById('y3-lbl').innerText = `Anno 3 (${anno3})`;
+
+      document.getElementById('y1-tot').innerText = y1Hours.toFixed(0);
+      document.getElementById('y2-tot').innerText = y2Hours.toFixed(0);
+      document.getElementById('y3-tot').innerText = y3Hours.toFixed(0);
+
+      document.getElementById('y1-fee').innerText = eur.format(y1Fee);
+      document.getElementById('y2-fee').innerText = eur.format(y2Fee);
+      document.getElementById('y3-fee').innerText = eur.format(y3Fee);
+
+      document.getElementById('y1-month').innerText = eur.format(y1Fee/12);
+      document.getElementById('y2-month').innerText = eur.format(y2Fee/12);
+      document.getElementById('y3-month').innerText = eur.format(y3Fee/12);
+
+      // pagine stampa: titolo
+      document.getElementById('py1_title').innerText = `Dettaglio annualità - Anno 1 (${anno1})`;
+      document.getElementById('py2_title').innerText = `Dettaglio annualità - Anno 2 (${anno2})`;
+      document.getElementById('py3_title').innerText = `Dettaglio annualità - Anno 3 (${anno3})`;
+
+      // dettagli
+      setDetail('y1','legal', oreCorrette + extraOre50, tariffa, 1);
+      setDetail('y2','legal', oreCorrette + extraOre50, tariffa, 1);
+      setDetail('y3','legal', oreCorrette + extraOre50, tariffa, 1);
+
+      setDetail('y1','otherTotal', extraRicorrenti + extraSoloAnno1, tariffa, 0);
+      setDetail('y2','otherTotal', extraRicorrenti, tariffa, 0);
+      setDetail('y3','otherTotal', extraRicorrenti, tariffa, 0);
+
+      setDetail('y1','consolidato', hConsolidato, tariffa, 0);
+      setDetail('y2','consolidato', hConsolidato, tariffa, 0);
+      setDetail('y3','consolidato', hConsolidato, tariffa, 0);
+
+      setDetail('y1','ifrs', hIFRS, tariffa, 0);
+      setDetail('y2','ifrs', hIFRS, tariffa, 0);
+      setDetail('y3','ifrs', hIFRS, tariffa, 0);
+
+      setDetail('y1','it', hIT, tariffa, 0);
+      setDetail('y2','it', hIT, tariffa, 0);
+      setDetail('y3','it', hIT, tariffa, 0);
+
+      setDetail('y1','altro', hAltro, tariffa, 0);
+      setDetail('y2','altro', hAltro, tariffa, 0);
+      setDetail('y3','altro', hAltro, tariffa, 0);
+
+      setDetail('y1','volontaria', hVolontaria, tariffa, 0);
+      setDetail('y2','volontaria', 0, tariffa, 0);
+      setDetail('y3','volontaria', 0, tariffa, 0);
+
+      setDetail('y1','primoanno', hPrimoAnno, tariffa, 0);
+      setDetail('y2','primoanno', 0, tariffa, 0);
+      setDetail('y3','primoanno', 0, tariffa, 0);
+
+      refreshDetailsVisibility(false);
+
+      updatePrintFields({
+        anno1, anno3, media, tariffa,
+        settoreText: settoreSel.options[settoreSel.selectedIndex].text,
+        rischioText: rischioSel.options[rischioSel.selectedIndex].text,
+        oreBase: `${oreBase.toFixed(0)} h`,
+        oreCorr: `${oreCorrette.toFixed(1)} h`,
+        extraRec: `${extraRicorrenti.toFixed(0)} h`,
+        extraY1: `${extraSoloAnno1.toFixed(0)} h`,
+        extra50: `${extraOre50.toFixed(0)} h`
+      });
+
+      // compensi stampa
+      document.getElementById("p_fee_y1").innerText = eur.format(y1Fee);
+      document.getElementById("p_fee_y2").innerText = eur.format(y2Fee);
+      document.getElementById("p_fee_y3").innerText = eur.format(y3Fee);
+      document.getElementById("p_fee_tri").innerText = eur.format(y1Fee + y2Fee + y3Fee);
+    }
+
+    function resetCampi() {
+      loadedArchiveId = null;
+      document.getElementById('anno1').value = new Date().getFullYear();
+      document.getElementById('attivo').value = "";
+      document.getElementById('ricavi').value = "";
+      document.getElementById('settore').value = "1.0";
+      document.getElementById('rischio').value = "1.2";
+      document.getElementById('extraOre50').value = 0;
+
+      ['consolidato','ifrs','it','altro','volontaria','primoanno'].forEach(k => {
+        document.getElementById(`c_${k}`).checked = false;
+        document.getElementById(`h_${k}`).value = 0;
+      });
+
+      document.getElementById('t_altro').value = "";
+      document.getElementById('n_altro').style.display = "none";
+      document.getElementById('tariffa').value = 85;
+
+      document.getElementById('rs').value = "";
+      document.getElementById('indirizzo').value = "";
+      document.getElementById('cf').value = "";
+      document.getElementById('piva').value = "";
+      document.getElementById('pec').value = "";
+      document.getElementById('predisposto').value = "";
+      document.getElementById('dataPred').value = todayISO();
+
+      document.getElementById('note_y1').value = "";
+      document.getElementById('note_y2').value = "";
+      document.getElementById('note_y3').value = "";
+
+      yearOpen.y1 = false; yearOpen.y2 = false; yearOpen.y3 = false;
+      document.getElementById('tbtn-y1').innerText = "+";
+      document.getElementById('tbtn-y2').innerText = "+";
+      document.getElementById('tbtn-y3').innerText = "+";
+
+      calcola();
+    }
+
+    function init() {
+      const dp = document.getElementById('dataPred');
+      if (!dp.value) dp.value = todayISO();
+      refreshSavedList();
+      calcola();
+    }
+
+    init();
+  </script>
+</body>
+</html>
